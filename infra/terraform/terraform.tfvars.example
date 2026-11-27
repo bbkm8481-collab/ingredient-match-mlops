@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars (Git-ignored) and replace the two REPLACE values.
+subscription_id    = "REPLACE_WITH_YOUR_PERSONAL_SUBSCRIPTION_ID"
+location           = "centralindia"
+notification_email = "bbkm8481@gmail.com"
+
+# Whole number in your subscription's billing currency: for example 5 for USD or 500 for INR.
+monthly_budget = 5
+
+# Full 40-character commit SHA whose images the Deploy workflow published to GHCR.
+api_image = "ghcr.io/bbkm8481-collab/ingredient-match-api:REPLACE_WITH_FULL_GIT_SHA"
+ui_image  = "ghcr.io/bbkm8481-collab/ingredient-match-ui:REPLACE_WITH_FULL_GIT_SHA"

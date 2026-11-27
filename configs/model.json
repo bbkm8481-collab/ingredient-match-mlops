@@ -1,0 +1,5 @@
+{
+  "min_name_score": 0.2,
+  "features": ["protein_g", "fat_g", "carbohydrate_g"],
+  "algorithm_version": "1"
+}

@@ -1,0 +1,162 @@
+{
+  "lenses": {
+    "0": {
+      "order": 0,
+      "parts": {
+        "0": {
+          "position": { "x": 0, "y": 0, "colSpan": 12, "rowSpan": 2 },
+          "metadata": {
+            "inputs": [],
+            "type": "Extension/HubsExtension/PartType/MarkdownPart",
+            "settings": {
+              "content": {
+                "settings": {
+                  "title": "IngredientMatch production",
+                  "subtitle": "Azure Container Apps platform metrics",
+                  "content": "**UI:** [${ui_url}](${ui_url})  \n**API docs:** [${api_url}/docs](${api_url}/docs)  \nApps scale to zero, so charts are empty while idle. Response time is an average; measure p99 with k6 (docs/operations.md)."
+                }
+              }
+            }
+          }
+        },
+        "1": {
+          "position": { "x": 0, "y": 2, "colSpan": 6, "rowSpan": 4 },
+          "metadata": {
+            "inputs": [
+              { "name": "options", "isOptional": true },
+              { "name": "sharedTimeRange", "isOptional": true }
+            ],
+            "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+            "settings": {
+              "content": {
+                "options": {
+                  "chart": {
+                    "metrics": [
+                      {
+                        "resourceMetadata": { "id": "${api_id}" },
+                        "name": "Requests",
+                        "aggregationType": 1,
+                        "namespace": "microsoft.app/containerapps",
+                        "metricVisualization": { "displayName": "Requests" }
+                      }
+                    ],
+                    "title": "API requests by status class",
+                    "titleKind": 2,
+                    "grouping": { "dimension": "statusCodeCategory", "sort": 2, "top": 10 },
+                    "visualization": { "chartType": 2 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "2": {
+          "position": { "x": 6, "y": 2, "colSpan": 6, "rowSpan": 4 },
+          "metadata": {
+            "inputs": [
+              { "name": "options", "isOptional": true },
+              { "name": "sharedTimeRange", "isOptional": true }
+            ],
+            "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+            "settings": {
+              "content": {
+                "options": {
+                  "chart": {
+                    "metrics": [
+                      {
+                        "resourceMetadata": { "id": "${api_id}" },
+                        "name": "ResponseTime",
+                        "aggregationType": 4,
+                        "namespace": "microsoft.app/containerapps",
+                        "metricVisualization": { "displayName": "Average Response Time" }
+                      }
+                    ],
+                    "title": "API average response time (ms)",
+                    "titleKind": 2,
+                    "visualization": { "chartType": 2 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "3": {
+          "position": { "x": 0, "y": 6, "colSpan": 6, "rowSpan": 4 },
+          "metadata": {
+            "inputs": [
+              { "name": "options", "isOptional": true },
+              { "name": "sharedTimeRange", "isOptional": true }
+            ],
+            "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+            "settings": {
+              "content": {
+                "options": {
+                  "chart": {
+                    "metrics": [
+                      {
+                        "resourceMetadata": { "id": "${api_id}" },
+                        "name": "Replicas",
+                        "aggregationType": 3,
+                        "namespace": "microsoft.app/containerapps",
+                        "metricVisualization": { "displayName": "API replicas" }
+                      },
+                      {
+                        "resourceMetadata": { "id": "${ui_id}" },
+                        "name": "Replicas",
+                        "aggregationType": 3,
+                        "namespace": "microsoft.app/containerapps",
+                        "metricVisualization": { "displayName": "UI replicas" }
+                      }
+                    ],
+                    "title": "Replicas (0 = scaled to zero)",
+                    "titleKind": 2,
+                    "visualization": { "chartType": 2 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "4": {
+          "position": { "x": 6, "y": 6, "colSpan": 6, "rowSpan": 4 },
+          "metadata": {
+            "inputs": [
+              { "name": "options", "isOptional": true },
+              { "name": "sharedTimeRange", "isOptional": true }
+            ],
+            "type": "Extension/HubsExtension/PartType/MonitorChartPart",
+            "settings": {
+              "content": {
+                "options": {
+                  "chart": {
+                    "metrics": [
+                      {
+                        "resourceMetadata": { "id": "${ui_id}" },
+                        "name": "Requests",
+                        "aggregationType": 1,
+                        "namespace": "microsoft.app/containerapps",
+                        "metricVisualization": { "displayName": "Requests" }
+                      }
+                    ],
+                    "title": "UI requests by status class",
+                    "titleKind": 2,
+                    "grouping": { "dimension": "statusCodeCategory", "sort": 2, "top": 10 },
+                    "visualization": { "chartType": 2 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "model": {
+      "timeRange": {
+        "value": { "relative": { "duration": 24, "timeUnit": 1 } },
+        "type": "MsPortalFx.Composition.Configuration.ValueTypes.TimeRange"
+      }
+    }
+  }
+}
